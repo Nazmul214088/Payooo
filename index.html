@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Google Fonts link -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+
+    <!-- Use daisyUI from CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+    <!-- tailwind css cdn -->
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+      <!-- connect tailwind.config file  -->
+
+</head>
+<body>
+     <div class="container max-w[450] bg-[#F4F5F7] h-[100vh] m-auto flex justify-center items-center flex-col">
+        <div id="logo" class="w-[300px] h-[130px] flex justify-center items-center bg-[url(./assets/bg.png)] bg-cover">
+            <img src="./assets/Group.png" alt="">
+        </div>
+        <form id="loginForm" class="bg-[#fff] p-[32px] w-[400px] rounded-[30px]">
+            <div class="mobile mt-[1rem] mb-[1rem]">
+                <label for="number" class="text-[#080808] font-medium text-base font-outfit mt-[12px] mb-[12px">Mobile Number</label>
+                <br>
+                <input type="text"  maxlength="11"  class="input rounded-[30px] w-[100%] border-0 bg-[#F4F5F7]" name="" id="number" placeholder="Enter your number">
+            </div>
+
+            <div class="pin">
+                <label for="pinNumber" class="text-[#080808] font-medium text-base font-outfit mt-[12px] mb-[12px]">4 Digit Pin</label>
+                <br>
+                <input type="text"  maxlength="4"  class="input rounded-[30px] border-0 bg-[#F4F5F7] w-[100%]" name="" id="pinNumber" placeholder="Enter 4 Digit Pin">
+            </div>
+            <button id="btn-login" class="btn bg-[#0874F2] text-[#fff] w-[100%] p-[15px] rounded-[30px] text-[1.2rem] text-center mt-[16px]">Login</button>
+        </form>
+
+     </div>
+
+     <script>
+        document.getElementById('btn-login').addEventListener('click', function(e){
+            e.preventDefault();
+            const mobile = 1640852353;
+            const pin = 1234;
+            const inputNumber = parseInt(document.getElementById('number').value);
+            const inputPin = parseInt(document.getElementById('pinNumber').value);
+            if(mobile === inputNumber && pin === inputPin){
+                window.location.href = "./pages/home.html";
+            }
+        });
+
+     </script>
+</body>
+</html>
